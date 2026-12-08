@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>System Alert</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;background:#050000;color:#ff2424;
+  font-family:Consolas,monospace;text-align:center;
+  padding:30px 15px;
+}
+h1{font-size:clamp(28px,6vw,55px);text-shadow:0 0 20px red}
+.warning{border:1px solid red;padding:20px;max-width:700px;margin:25px auto;background:#160000}
+.bar{height:22px;background:#300000;margin:20px 0}
+#progress{height:100%;width:0;background:red;box-shadow:0 0 15px red}
+#terminal{background:#080808;border:1px solid #6b0000;
+text-align:left;padding:15px;height:190px;overflow:auto;color:#ff5555}
+button{background:#9b0000;color:white;border:1px solid red;
+padding:13px 25px;cursor:pointer;font-weight:bold}
+.small{color:#aaa;font-size:12px}
+</style>
+</head>
+<body>
+<h1>⚠ SYSTEM INFECTED ⚠</h1>
+<div class="warning">
+<h2>THE GENTLEMEN RANSOMWARE</h2>
+<p>SIMULATED SECURITY ALERT</p>
+<h3 id="status">INITIALIZING SIMULATION...</h3>
+<div class="bar"><div id="progress"></div></div>
+<h2 id="percent">0%</h2>
+</div>
+
+<div id="terminal">> Starting visual simulation...</div>
+<p class="small">SIMULASI VISUAL — TIDAK ADA FILE YANG DIUBAH</p>
+<button onclick="stopSim()">STOP SIMULATION</button>
+
+<script>
+let progress=0;
+let running=true;
+const terminal=document.getElementById("terminal");
+const files=[
+"Documents/report.docx",
+"Pictures/photo.jpg",
+"Desktop/project.html",
+"Downloads/data.zip",
+"Documents/assignment.pdf"
+];
+
+function scan(){
+ if(!running)return;
+ progress=Math.min(progress+1,100);
+ document.getElementById("progress").style.width=progress+"%";
+ document.getElementById("percent").textContent=progress+"%";
+ document.getElementById("status").textContent=
+ progress<100?"SIMULATING FILE SCAN...":"SIMULATION COMPLETE";
+ terminal.innerHTML+="<br>> Scanning: "+files[Math.floor(Math.random()*files.length)];
+ terminal.scrollTop=terminal.scrollHeight;
+ if(progress<100)timer=setTimeout(scan,180);
+ else terminal.innerHTML+="<br>> VISUAL SIMULATION FINISHED.";
+}
+let timer=setTimeout(scan,500);
+
+function stopSim(){
+ running=false;
+ clearTimeout(timer);
+ document.getElementById("status").textContent="SIMULATION STOPPED";
+ terminal.innerHTML+="<br>> Simulation stopped by user.";
+}
+</script>
+</body>
+</html>
